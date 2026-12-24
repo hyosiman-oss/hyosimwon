@@ -6,6 +6,25 @@
    - 헤더 스크롤 상태 / 모바일 메뉴 / 상담 폼
    ===================================================================== */
 
+/* =====================================================================
+   상단 한 줄 공지 배너 문구 (2026-12-25)
+   · 실제 문구는 같은 폴더의 notice.txt 에서 고칩니다 — GitHub 웹에서 notice.txt 를 열어
+     한 줄에 문구 하나씩 적고 저장하면 홈페이지 맨 위 배너에 바로 반영됩니다.
+     (#으로 시작하는 줄은 숨김 · 2줄 이상이면 5초마다 교차 전환 · 전부 막으면 배너 숨김)
+   · 아래 NOTICE_MESSAGES 는 notice.txt 를 읽지 못할 때(file:// 미리보기·오프라인 등)
+     대신 보여 주는 기본 문구입니다.
+   ===================================================================== */
+const NOTICE_TEXT_URL = 'notice.txt';                       // 공지 문구 파일 (사이트 최상위)
+const NOTICE_MESSAGES = [
+  // ▼ 기본 문구(notice.txt 를 못 읽을 때만 표시) — 성탄~새해 포괄 인사 1개
+  '따뜻한 성탄과 평안한 연말연시 되세요. 고인을 향한 마음, 효심원이 함께합니다.',
+  // ▼ 시기별 예시 — notice.txt 가 없을 때의 기본값으로 쓰기
+  // '성탄절·연휴 기간에도 24시간 정상 운영·상담합니다. (1800-5284)',
+  // '설날 참배는 연휴 전 미리 다녀오시면 혼잡을 피하실 수 있습니다.',
+];
+const NOTICE_ROTATE_MS = 5000;                             // 문구 교체 간격(ms) — 문구가 2개 이상일 때만 동작
+const NOTICE_STORAGE_KEY = 'hyosimwon_notice_closed_v1';   // 닫기 상태(브라우저 세션 동안 유지)
+
 /* ---------- 14곳 제휴 추모공원 (2026-12 카탈로그·블로그 14곳 카드 기준) ---------- */
 const PARKS = [
   {
@@ -242,6 +261,106 @@ const FAQS = [
   }
   function won(n) { return n.toLocaleString('ko-KR'); }
   function pad2(n) { return n < 10 ? '0' + n : String(n); }
+
+  /* ---------- 상단 한 줄 공지 배너 ---------- */
+  (function initNotice() {
+    var ribbon = document.getElementById('notice-ribbon');
+    var track = document.getElementById('notice-track');
+    var closeBtn = document.getElementById('notice-close');
+    if (!ribbon || !track) return;
+
+    /* 문구 목록 다듬기 — 빈 줄·#으로 시작하는 줄은 숨김 */
+    function cleanList(list) {
+      return (list || []).map(function (m) { return String(m == null ? '' : m).trim(); })
+        .filter(function (m) { return m && m.charAt(0) !== '#'; });
+    }
+    function parseNoticeText(text) {
+      return cleanList(String(text || '').split(/\r?\n/));
+    }
+    var fallbackMsgs = cleanList(typeof NOTICE_MESSAGES !== 'undefined' ? NOTICE_MESSAGES : []);
+
+    var closed = false;
+    try { closed = sessionStorage.getItem(NOTICE_STORAGE_KEY) === '1'; } catch (e) {}
+    if (closed) {
+      ribbon.hidden = true;
+      document.documentElement.style.setProperty('--notice-h', '0px');
+      return;
+    }
+
+    var items = [], idx = 0, timer = null, paused = false;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function setHidden() {
+      ribbon.hidden = true;
+      document.documentElement.style.setProperty('--notice-h', '0px');
+    }
+    function syncHeight() {
+      if (ribbon.hidden) { document.documentElement.style.setProperty('--notice-h', '0px'); return; }
+      document.documentElement.style.setProperty('--notice-h', ribbon.getBoundingClientRect().height.toFixed(2) + 'px');
+    }
+    function next() {
+      items[idx].classList.remove('is-active');
+      idx = (idx + 1) % items.length;
+      items[idx].classList.add('is-active');
+    }
+    function stop() { if (timer) { clearInterval(timer); timer = null; } }
+    function start() {
+      stop();
+      if (items.length > 1 && !reduce) {
+        timer = setInterval(function () { if (!paused) next(); }, NOTICE_ROTATE_MS);
+      }
+    }
+    /* 문구 0개 → 배너 숨김 / 1개 → 고정 / 2개 이상 → 5초 교차 전환 */
+    function render(msgs) {
+      stop();
+      track.innerHTML = '';
+      items = [];
+      idx = 0;
+      if (!msgs.length) { setHidden(); return; }
+      ribbon.hidden = false;
+      msgs.forEach(function (m, i) {
+        var item = document.createElement('span');
+        item.className = 'notice-item' + (i === 0 ? ' is-active' : '');
+        item.textContent = m;
+        track.appendChild(item);
+      });
+      items = Array.prototype.slice.call(track.children);
+      syncHeight();
+      start();
+    }
+
+    render(fallbackMsgs);   // 먼저 기본 문구로 표시(빈 화면 깜빡임 없음) → notice.txt 를 읽으면 교체
+    window.addEventListener('resize', syncHeight);
+    window.addEventListener('load', syncHeight);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncHeight);
+
+    ribbon.addEventListener('mouseenter', function () { paused = true; });
+    ribbon.addEventListener('mouseleave', function () { paused = false; });
+    ribbon.addEventListener('focusin', function () { paused = true; });
+    ribbon.addEventListener('focusout', function () { paused = false; });
+
+    if (closeBtn) {
+      closeBtn.addEventListener('click', function () {
+        stop();
+        try { sessionStorage.setItem(NOTICE_STORAGE_KEY, '1'); } catch (e) {}
+        setHidden();
+      });
+    }
+
+    /* notice.txt — GitHub 웹에서 문구만 30초 만에 고칠 수 있는 공지 파일.
+       못 읽으면(로컬 file:// 미리보기·오프라인·파일 없음) 위 기본 문구를 그대로 유지합니다. */
+    if (typeof fetch === 'function' && window.location.protocol !== 'file:') {
+      fetch(NOTICE_TEXT_URL + '?t=' + Date.now(), { cache: 'no-store' })
+        .then(function (res) { if (!res.ok) throw new Error('notice.txt ' + res.status); return res.text(); })
+        .then(function (text) {
+          var isClosed = false;
+          try { isClosed = sessionStorage.getItem(NOTICE_STORAGE_KEY) === '1'; } catch (e) {}
+          if (isClosed) return;
+          render(parseNoticeText(text));
+        })
+        .catch(function () { /* notice.txt 없음·실패 → 기본 문구 유지 */ });
+    }
+  })();
 
   /* ---------- Header scroll / mobile menu ---------- */
   var header = document.getElementById('site-header');
