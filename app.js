@@ -590,52 +590,34 @@ const FAQS = [
     });
   });
 
-  /* ---------- Chapter 영상 재생 ---------- */
+  /* ---------- Chapter 영상 재생 (유튜브 일부공개 임베드) ---------- */
+  var YT_IDS = {
+    ch1: { id: '8t6-SpAYFfA', title: 'Chapter.1 장례는 어떻게 하지?' },
+    ch2: { id: 'DtNdpuvjfLM', title: 'Chapter.2 장례 비용 및 절차' },
+    ch3: { id: 'F4YDxHilhno', title: 'Chapter.3 장지 종류 및 비용 안내' }
+  };
   function setupVideo(card) {
+    var key = card.getAttribute('data-video');
+    var yt = YT_IDS[key];
     var playBtn = $('.video-play', card);
-    var video = $('.video-el', card);
-    var msg = $('.video-msg', card);
-    var mode = 'none'; // 'remote' | 'local' | 'none' — 먼저 실패한 시도의 뒤늦은 에러를 구분하기 위한 값
-
-    function closeMsg() { msg.hidden = true; msg.innerHTML = ''; }
-
-    function showMsg() {
-      mode = 'none';
-      card.classList.remove('playing');
-      msg.hidden = false;
-      msg.innerHTML = '<div><b>영상이 아직 연결되지 않았습니다</b>'
-        + '이 시안에서는 포스터만 표시됩니다.<br>운영 시 유튜브 임베드 또는 videos 폴더의 mp4로 연결합니다.'
-        + '<br><button type="button">닫기</button></div>';
-      var b = $('button', msg);
-      if (b) b.addEventListener('click', closeMsg);
-    }
-
-    function handleFail(target) {
-      if (target !== mode) return; // 이미 다른 경로로 전환된 뒤 도착한 에러는 무시
-      if (mode === 'remote' && video.dataset.local) {
-        mode = 'local';
-        video.src = video.dataset.local;
-        video.load();
-        tryPlay('local');
-        return;
-      }
-      showMsg();
-    }
-
-    function tryPlay(target) {
-      var p = video.play();
-      if (p && p.catch) p.catch(function () { handleFail(target); });
-    }
-
-    video.addEventListener('error', function () { handleFail(mode); });
+    var frame = $('.video-frame', card);
+    if (!playBtn || !frame) return;
 
     playBtn.addEventListener('click', function () {
-      closeMsg();
-      mode = 'remote';
-      card.classList.add('playing');
-      video.src = video.dataset.src;
-      video.load();
-      tryPlay('remote');
+      if (yt && yt.id) {
+        card.classList.add('playing');
+        var existing = $('.video-yt', frame);
+        if (!existing) {
+          var iframe = document.createElement('iframe');
+          iframe.className = 'video-yt';
+          iframe.src = 'https://www.youtube-nocookie.com/embed/' + yt.id + '?autoplay=1&rel=0&modestbranding=1';
+          iframe.title = yt.title;
+          iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+          iframe.setAttribute('allowfullscreen', '');
+          iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+          frame.appendChild(iframe);
+        }
+      }
     });
   }
   $all('.video-card').forEach(setupVideo);

@@ -411,6 +411,7 @@ section[id], footer[id], .reserve-box[id], .reserve-wrap[id] { scroll-margin-top
 .video-play svg { width: 30px; height: 30px; margin-left: 5px; }
 .video-play span { position: absolute; bottom: -34px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 14px; font-weight: 700; color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.6); }
 .video-el { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 4; background: #000; display: none; }
+.video-yt { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; z-index: 4; background: #000; }
 .video-card.playing .video-el { display: block; }
 .video-card.playing .video-play, .video-card.playing .video-title, .video-card.playing .video-time, .video-card.playing .video-tag { display: none; }
 .video-msg {
