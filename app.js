@@ -17,7 +17,7 @@ const PARKS = [
     fee: '봉안당 1기 3만원 · 수목장 개인 6만~가족 10만원 (1년)', home: 'hyosimchumogongwon.com',
     pmin: 100, pmax: 2000, img: 'assets/parks/01_samrangjin.jpg',
     blurb: '효심원 직영 추모공원. 기독교 납골당을 별도로 운영하고 천주교관·기독교관을 따로 둔 종합 추모공원으로, 봉안당·수목장·평장까지 종교와 장법에 맞춰 모실 수 있습니다.',
-    feats: ['기독교 납골당 별도 운영', '천주교관 · 기독교관 종교별 전용관', '영구봉안 · 영구안치 가능', '24시간 CCTV · 무장애 동선', '삼랑진IC에서 3분 거리']
+    feats: ['기독교 납골당 별도 운영', '천주교관 · 기독교관 종교별 전용관', '영구봉안 · 영구안치 가능', '24시간 CCTV · 무장애 동선', '삼랑진역 셔틀버스 운행', '삼랑진IC에서 3분 거리']
   },
   {
     num: 2, id: 'jeongtosa', name: '극락전 추모공원', alias: '정토사', zone: '직영', regionLabel: '밀양 삼랑진', rep: true, direct: true,
@@ -28,7 +28,7 @@ const PARKS = [
     fee: '1기당 1년 2만원 · 영구안치 100만원', home: 'jeongtosa.co.kr',
     pmin: 150, pmax: 1000, img: 'assets/parks/02_jeongtosa.jpg',
     blurb: '효심원 직영 추모공원(정토사). 조계종 사찰의 실내 봉안당으로, 불교신자를 위한 봉사의 마음으로 49재(천도재)를 무료 봉행하며 초재(반혼재) 무료·영구위패전이 함께 운영됩니다.',
-    feats: ['49재(천도재) 무료 봉행', '조계종 사찰 · 불교신자를 위한 봉사의 마음', '초재(반혼재) 무료 · 영구위패전', '통근버스 1일 4차', '삼랑진IC에서 3분 거리']
+    feats: ['49재(천도재) 무료 봉행', '조계종 사찰 · 불교신자를 위한 봉사의 마음', '초재(반혼재) 무료 · 영구위패전', '삼랑진IC에서 3분 거리']
   },
   {
     num: 3, id: 'huian', name: '휴안추모공원', alias: '불조사 휴안추모관', zone: '김해', regionLabel: '김해 상동', rep: false, direct: false,
@@ -344,11 +344,25 @@ const FAQS = [
     return list;
   }
 
+  /* 장법 4칸 고정 순서: 수목장 · 봉안당 · 평장묘 · 매장(산소) */
+  var KINDS4 = [
+    { label: '수목장', on: function (p) { return p.kinds.indexOf('수목장') > -1; } },
+    { label: '봉안당', on: function (p) { return p.kinds.indexOf('봉안당') > -1; } },
+    { label: '평장묘', on: function (p) { return p.kinds.indexOf('평장·묘') > -1; } },
+    { label: '매장(산소)', on: function (p) { return /매장/.test(p.blurb + ' ' + p.feats.join(' ')); } }
+  ];
+
   function parkCard(p) {
     var zoneClass = 'park-zone' + (p.direct ? ' direct' : '');
     var zoneText = p.direct ? '직영 추모공원' : '제휴 · ' + p.regionLabel;
     var alias = p.alias ? '<span class="park-alias"> (' + esc(p.alias) + ')</span>' : '';
-    var kinds = p.kinds.map(function (k) { return '<span class="kind">' + esc(k) + '</span>'; }).join('');
+    var kinds = KINDS4.map(function (k) {
+      var on = k.on(p);
+      return '<li class="dk' + (on ? ' on' : ' off') + '">'
+        + (on ? '<span class="dk-mark" aria-hidden="true"></span>' : '')
+        + '<span>' + esc(k.label) + '</span>'
+        + '<span class="sr-only"> ' + (on ? '지원' : '미지원') + '</span></li>';
+    }).join('');
     var feats = p.feats.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('');
     var home = p.home && p.home !== '—' ? '<div><dt>홈페이지</dt><dd>' + esc(p.home) + '</dd></div>' : '';
     var isOpen = !!openedParks[p.id];
@@ -362,12 +376,13 @@ const FAQS = [
       + '<div class="park-body">'
       + '<p class="park-meta">' + esc(p.direct ? '효심원 직영 추모공원' : '제휴 추모공원 · ' + p.org) + (p.direct ? ' · ' + esc(p.org) : '') + '</p>'
       + '<div class="park-head"><h3>' + esc(p.name) + alias + '</h3></div>'
-      + '<div class="park-kinds">' + kinds + '</div>'
+      + '<p class="park-addr' + (p.direct ? ' is-direct' : '') + '"><span class="park-addr-label"><span class="addr-pin" aria-hidden="true">📍</span>주소</span><strong class="park-addr-text">' + esc(p.addr) + '</strong>' + (p.direct ? '<span class="park-addr-sub">' + esc(p.ic) + '</span>' : '') + '</p>'
+      + '<ul class="park-kinds" aria-label="지원 장법">' + kinds + '</ul>'
       + (p.direct ? '<p class="park-point"><span>핵심</span>' + esc(p.point) + '</p>' : '')
       + '<p class="park-blurb">' + esc(p.blurb) + '</p>'
       + '<div class="park-price"><span>분양가 (카탈로그 기준)</span>' + priceHtml(p) + '</div>'
       + '<details' + (isOpen ? ' open' : '') + '>'
-      + '<summary>주소 · 운영시간 · 관리비 자세히 보기</summary>'
+      + '<summary>운영시간 · 관리비 · 상세정보 보기</summary>'
       + '<div class="park-detail">'
       + '<dl class="facts">'
       + '<div><dt>주소</dt><dd>' + esc(p.addr) + '</dd></div>'

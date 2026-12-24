@@ -964,6 +964,19 @@ section[id], footer[id], .reserve-box[id], .reserve-wrap[id] { scroll-margin-top
 .foot-info { padding-top: 22px; font-size: 15px; line-height: 1.85; color: rgba(255, 255, 255, .8); }
 .foot-info p { margin: 0; }
 .foot-info .foot-copy { margin-top: 12px; font-size: 13.5px; color: rgba(255, 255, 255, .55); }
+/* 사업자등록증 2곳 정보 (2026-12-24) */
+.foot-biz { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; margin: 0 0 16px; padding: 0; list-style: none; }
+.foot-biz-item { padding: 13px 18px 14px; border: 1px solid rgba(255, 255, 255, .16); border-radius: 12px; background: rgba(255, 255, 255, .045); line-height: 1.72; }
+.foot-biz-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 9px; margin: 0 0 3px !important; }
+.foot-biz-tag { display: inline-block; padding: 1px 10px 2px; border-radius: 999px; border: 1px solid rgba(227, 201, 143, .55); background: rgba(227, 201, 143, .16); color: var(--gold-300); font-size: 13px; font-weight: 800; line-height: 1.55; letter-spacing: .02em; white-space: nowrap; }
+.foot-biz-name { font-size: 16.5px; font-weight: 800; color: #fff; letter-spacing: -.01em; word-break: keep-all; }
+.foot-biz-line { margin: 0; font-size: 15px; color: rgba(255, 255, 255, .84); word-break: keep-all; }
+.foot-biz-line b { font-weight: 700; color: #fff; }
+.foot-nw { white-space: nowrap; }
+.foot-ops { margin: 0 !important; font-size: 15px; color: rgba(255, 255, 255, .9); word-break: keep-all; }
+.foot-ops b { font-weight: 800; color: #fff; }
+.foot-ops a { color: var(--gold-300); text-decoration: none; border-bottom: 1px solid rgba(227, 201, 143, .5); padding-bottom: 1px; white-space: nowrap; }
+.foot-ops a:hover { color: #fff; border-bottom-color: #fff; }
 
 /* ---------- Floating quick (desktop, 만어 참고) ---------- */
 .quick { position: fixed; right: 22px; bottom: 26px; z-index: 90; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
@@ -1203,6 +1216,10 @@ section[id], footer[id], .reserve-box[id], .reserve-wrap[id] { scroll-margin-top
   .foot-tel { font-size: 16.5px; margin-top: 12px; }
   .foot-brand strong { font-size: 24px; }
   .foot-info { font-size: 14px; }
+  .foot-biz { grid-template-columns: 1fr; gap: 10px; margin-bottom: 14px; }
+  .foot-biz-item { padding: 12px 14px 13px; }
+  .foot-biz-name { font-size: 16px; }
+  .foot-biz-line, .foot-ops { font-size: 14.5px; }
 }
 
 @media (max-width: 380px) {
@@ -1428,6 +1445,85 @@ section[id], footer[id], .reserve-box[id], .reserve-wrap[id] { scroll-margin-top
   15%, 60% { box-shadow: 0 0 0 6px rgba(184, 144, 77, .5); }
 }
 
+/* ---------- 주소 상시 노출 (직영 2곳 메인 카드 .direct-addr / 14곳 카드 .park-addr) ---------- */
+.direct-addr {
+  margin-top: 12px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px;
+  padding: 13px 16px;
+  background: linear-gradient(180deg, var(--gold-100) 0%, #FBF4E2 100%);
+  border: 2px solid var(--gold); border-left: 8px solid var(--gold);
+  border-radius: 12px;
+  word-break: keep-all;
+}
+.direct-addr-label {
+  display: inline-flex; align-items: center; gap: 4px; flex: 0 0 auto;
+  font-size: 14px; font-weight: 800; letter-spacing: .08em;
+  color: #fff; background: var(--forest-700); border-radius: 6px; padding: 3px 9px; line-height: 1.4;
+}
+.addr-pin { font-size: 13px; line-height: 1; }
+.direct-addr-text {
+  font-size: clamp(20px, 2vw, 24px); font-weight: 800; letter-spacing: -.02em; line-height: 1.35;
+  color: var(--forest-900);
+}
+.direct-addr-sub {
+  font-size: 14.5px; font-weight: 800; color: var(--gold-600);
+  background: #fff; border: 1px solid var(--gold-300); border-radius: 999px; padding: 2px 10px; line-height: 1.45;
+}
+
+.park-addr {
+  margin-top: 10px;
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px;
+  padding: 9px 12px;
+  background: var(--ivory); border: 1.5px solid var(--line-strong); border-radius: 10px;
+  font-size: 16px; line-height: 1.5; color: var(--ink);
+  word-break: keep-all;
+}
+.park-addr-label {
+  display: inline-flex; align-items: center; gap: 3px; flex: 0 0 auto;
+  font-size: 13px; font-weight: 800; letter-spacing: .06em; line-height: 1.4;
+  color: var(--forest-700); background: #fff; border: 1px solid #BFD0C5; border-radius: 6px; padding: 1px 7px;
+}
+.park-addr-text { font-size: 16.5px; font-weight: 800; letter-spacing: -.01em; color: var(--forest-900); }
+.park-addr.is-direct {
+  background: var(--gold-100); border: 2px solid var(--gold); border-left: 7px solid var(--gold);
+  padding: 11px 14px;
+}
+.park-addr.is-direct .park-addr-label { color: #fff; background: var(--forest-700); border-color: var(--forest-700); }
+.park-addr.is-direct .park-addr-text { font-size: 18px; }
+.park-addr-sub { font-size: 14px; font-weight: 800; color: var(--gold-600); }
+
+/* ---------- 장법 4칸: 수목장 · 봉안당 · 평장묘 · 매장(산소) (지원=동그라미, 미지원=회색 글씨) ---------- */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.direct-kinds { display: flex; flex-wrap: wrap; gap: 6px 8px; margin-top: 8px; }
+.dk { display: inline-flex; align-items: center; gap: 5px; line-height: 1.35; white-space: nowrap; word-break: keep-all; }
+.dk.on {
+  font-size: 15px; font-weight: 800; color: var(--forest-900);
+  background: #fff; border: 1.5px solid var(--forest-600); border-radius: 999px; padding: 3px 11px 3px 7px;
+}
+.dk.off { font-size: 14.5px; font-weight: 600; color: #9AA29C; padding: 3px 4px; }
+.dk-mark {
+  width: 15px; height: 15px; border-radius: 50%; flex: 0 0 auto;
+  background: var(--gold-300); border: 2.5px solid var(--forest-700);
+  box-shadow: inset 0 0 0 1.5px #fff;
+}
+.direct-kinds .dk.on { border-color: var(--gold); background: var(--gold-100); }
+.park.direct .dk.on { border-color: var(--gold); background: var(--gold-100); }
+@media (max-width: 720px) {
+  .dk { gap: 3px; }
+  .direct-kinds, .park-kinds { gap: 5px 5px; }
+  .dk.on { font-size: 13.5px; padding: 2px 8px 2px 5px; }
+  .dk.off { font-size: 13px; padding: 2px 0; }
+  .dk-mark { width: 13px; height: 13px; border-width: 2px; box-shadow: inset 0 0 0 1px #fff; }
+}
+@media (max-width: 720px) {
+  .direct-addr { padding: 11px 12px; border-left-width: 6px; }
+  .direct-addr-text { font-size: 19px; }
+  .direct-addr-sub { font-size: 13.5px; }
+  .park-addr { padding: 8px 10px; }
+  .park-addr-text { font-size: 15.5px; }
+  .park-addr.is-direct .park-addr-text { font-size: 16.5px; }
+}
+
 /* ---------- 02 효심원 직영 추모공원 2곳 (신설) ---------- */
 .section-direct {
   background: linear-gradient(180deg, var(--forest-800) 0%, var(--forest-900) 100%);
@@ -1469,6 +1565,20 @@ section[id], footer[id], .reserve-box[id], .reserve-wrap[id] { scroll-margin-top
 .direct-highlight .hl-k { font-size: 13px; font-weight: 800; letter-spacing: .1em; color: var(--gold-600); }
 .direct-highlight strong { font-family: var(--serif); font-size: clamp(23px, 2.4vw, 30px); font-weight: 700; line-height: 1.3; color: var(--forest-900); }
 .direct-highlight .hl-sub { font-size: 16px; font-weight: 700; color: var(--forest-700); line-height: 1.5; }
+/* 02 정토사 핵심 포인트: 좌측 문구 + 우측 49재 사진 2단 */
+.direct-highlight.has-photo {
+  flex-direction: row; align-items: center; gap: 16px;
+  padding: 12px 14px 12px 18px;
+}
+.direct-highlight.has-photo .hl-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.direct-highlight.has-photo .hl-sub { text-wrap: balance; }
+.direct-highlight.has-photo .hl-photo {
+  flex: 0 0 148px; width: 148px; aspect-ratio: 4 / 3; margin: 0;
+  border-radius: 10px; overflow: hidden; background: #fff;
+  border: 1.5px solid var(--gold);
+  box-shadow: 0 4px 12px rgba(22, 38, 31, .16);
+}
+.direct-highlight.has-photo .hl-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .direct-desc { margin-top: 14px; font-size: 16.5px; line-height: 1.72; color: var(--ink-2); }
 .direct-points { margin-top: 12px; display: flex; flex-direction: column; gap: 5px; }
 .direct-points li { position: relative; padding-left: 18px; font-size: 15.5px; font-weight: 600; line-height: 1.55; color: var(--forest-800); }
@@ -1540,6 +1650,11 @@ section[id], footer[id], .reserve-box[id], .reserve-wrap[id] { scroll-margin-top
 @media (max-width: 980px) {
   .direct-grid { grid-template-columns: 1fr; gap: 18px; }
 }
+/* 2단 카드가 되는 981~1120px 구간: 우측 사진을 살짝 줄여 문구 칸을 확보 */
+@media (min-width: 981px) and (max-width: 1120px) {
+  .direct-highlight.has-photo { gap: 12px; }
+  .direct-highlight.has-photo .hl-photo { flex-basis: 120px; width: 120px; }
+}
 @media (max-width: 720px) {
   .section-map .map-card { padding: 10px; }
   .map-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
@@ -1555,6 +1670,8 @@ section[id], footer[id], .reserve-box[id], .reserve-wrap[id] { scroll-margin-top
   .direct-highlight { padding: 12px 14px 13px; }
   .direct-highlight strong { font-size: 25px; }
   .direct-highlight .hl-sub { font-size: 15px; }
+  .direct-highlight.has-photo { gap: 10px; padding: 10px 10px 10px 14px; }
+  .direct-highlight.has-photo .hl-photo { flex-basis: 104px; width: 104px; border-radius: 8px; }
   .direct-desc { font-size: 15.5px; }
   .direct-points li { font-size: 15px; }
   .direct-actions { flex-direction: column; }
@@ -1564,6 +1681,13 @@ section[id], footer[id], .reserve-box[id], .reserve-wrap[id] { scroll-margin-top
   .direct-loc p { font-size: 16px; }
   .partner-band { padding: 20px 18px; }
   .partner-band .btn { width: 100%; }
+}
+/* 320px대 소형 폰: 우측 썸네일을 더 작게 줄이고 문구 칸을 확보 */
+@media (max-width: 380px) {
+  .direct-highlight.has-photo { gap: 8px; padding: 10px 8px 10px 12px; }
+  .direct-highlight.has-photo .hl-photo { flex-basis: 84px; width: 84px; border-radius: 7px; }
+  .direct-highlight.has-photo strong { font-size: 22px; }
+  .direct-highlight.has-photo .hl-sub { font-size: 14px; }
 }
 
 @media (max-width: 720px) {
@@ -1737,4 +1861,76 @@ section[id], footer[id], .reserve-box[id], .reserve-wrap[id] { scroll-margin-top
   .hero-split .hero-stats.hero-stats-3 { padding: 12px 4px; }
   .hero-split .hero-stats b { font-size: 20px; }
   .hero-split .hero-stats span { font-size: 12.5px; }
+}
+
+/* === PC WIDE-SCREEN 2-COLUMN EDITORIAL HERO (>= 960px) — Zero letterbox slit, full photo height === */
+@media (min-width: 960px) {
+  .hero.hero-split {
+    display: grid;
+    grid-template-columns: minmax(420px, 43%) 1fr;
+    align-items: stretch;
+    min-height: clamp(540px, calc(100vh - var(--header-h)), 700px);
+    padding-top: var(--header-h);
+    background: #FBF8F1;
+  }
+  .hero-split .hero-media {
+    order: 2;
+    margin-top: 0;
+    aspect-ratio: auto;
+    max-height: none;
+    min-height: 520px;
+    height: 100%;
+    border-radius: 0;
+  }
+  .hero-split .hero-slide-1 { background-position: center 54%; }
+  .hero-split .hero-slide-2 { background-position: center 38%; }
+  .hero-split .hero-slide-3 { background-position: center 68%; }
+  .hero-split .hero-in {
+    order: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    text-align: left;
+    max-width: none;
+    width: 100%;
+    margin: 0;
+    padding: 36px 40px 36px clamp(28px, 4.5vw, 68px);
+  }
+  .hero-split h1 {
+    font-size: clamp(32px, 3.1vw, 46px);
+    text-align: left;
+  }
+  .hero-split .hero-lead {
+    margin: 14px 0 0;
+    text-align: left;
+    max-width: 520px;
+    font-size: clamp(14.5px, 1.05vw, 16px);
+    line-height: 1.62;
+  }
+  .hero-split .hero-lead .lead-br { display: none; }
+  .hero-split .hero-actions {
+    justify-content: flex-start;
+    margin-top: 20px;
+  }
+  .hero-split .hero-reserve {
+    margin-top: 12px;
+    align-self: flex-start;
+  }
+  .hero-split .hero-stats.hero-stats-3 {
+    margin: 22px 0 0;
+    width: 100%;
+    max-width: 540px;
+    padding: 14px 6px;
+    text-align: center;
+  }
+  .hero-split .hero-stats.hero-stats-3 li { padding: 2px 10px; }
+  .hero-split .hero-stats b { font-size: 21px; }
+  .hero-split .hero-stats span { font-size: 12px; }
+  .hero-split .hero-types-note {
+    text-align: left;
+    margin-top: 10px;
+    font-size: 13.5px;
+    max-width: 520px;
+  }
 }
