@@ -271,7 +271,7 @@ const FAQS = [
     if (e.key === 'Escape' && !mobileMenu.hidden) { setMenu(false); menuBtn.focus(); }
   });
   window.addEventListener('resize', function () {
-    if (window.innerWidth > 980 && !mobileMenu.hidden) setMenu(false);
+    if (window.innerWidth > 1119 && !mobileMenu.hidden) setMenu(false);
   });
 
   /* ---------- Active nav highlight ---------- */
