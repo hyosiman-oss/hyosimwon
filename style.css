@@ -1007,6 +1007,30 @@ section[id], footer[id], .reserve-box[id], .reserve-wrap[id], #yujok { scroll-ma
   font-size: 16.5px; font-weight: 800; line-height: 1.4; color: #fff; white-space: nowrap;
 }
 .yj-items li::before { content: '✓'; color: var(--gold-300); font-weight: 800; font-size: .9em; }
+/* '장례 서비스' 칩 → #funeral (효앤정 장례상담 섹션 맨 위) 바로가기 (2026-12-25) : 다른 칩과 같은 모양 유지, 누를 수 있게 */
+.yj-items li.yj-item-link {
+  padding: 0; cursor: pointer;
+  transition: background .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+.yj-items li.yj-item-link::before { margin-left: 15px; }
+.yj-chip-link {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 6px 15px 6px 0;
+  font: inherit; letter-spacing: inherit; line-height: inherit; color: inherit; text-decoration: none;
+  cursor: pointer; border-radius: 999px; -webkit-tap-highlight-color: transparent;
+}
+.yj-chip-arrow {
+  font-size: .82em; font-weight: 800; line-height: 1; color: var(--gold-300);
+  transform: translateY(-1px); transition: transform .18s ease;
+}
+.yj-items li.yj-item-link:hover {
+  background: rgba(246, 223, 160, .22); border-color: #F6DFA0;
+  box-shadow: 0 0 0 2px rgba(246, 223, 160, .32), 0 0 16px rgba(246, 223, 160, .45);
+}
+.yj-items li.yj-item-link:hover .yj-chip-arrow { transform: translate(2px, -3px); }
+.yj-items li.yj-item-link:active { background: rgba(246, 223, 160, .32); }
+.yj-items li.yj-item-link:focus-within { outline: 3px solid #fff; outline-offset: 3px; }
+.yj-chip-link:focus-visible { outline: none; }
 .yj-call {
   flex: 0 0 auto;
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
@@ -1361,6 +1385,9 @@ section[id], footer[id], .reserve-box[id], .reserve-wrap[id], #yujok { scroll-ma
   .yj-emph { font-size: 20.5px; margin-top: 6px; line-height: 1.35; }
   .yj-items { gap: 6px; margin-top: 10px; }
   .yj-items li { font-size: 14.5px; padding: 5px 12px; }
+  .yj-items li.yj-item-link { padding: 0; }
+  .yj-items li.yj-item-link::before { margin-left: 11px; }
+  .yj-chip-link { padding: 5px 11px 5px 0; }
   .yj-call { width: 100%; font-size: 25px; padding: 14px 12px; }
   .hero-yujok { font-size: 16px; padding: 12px 20px; margin-top: 10px; }
   .rs-head { margin-bottom: 14px; }
@@ -1424,6 +1451,8 @@ section[id], footer[id], .reserve-box[id], .reserve-wrap[id], #yujok { scroll-ma
 
 /* ---------- 장례 현장 의전 4컷 갤러리 (2026-12-25 · 2×2 · 크게 강조) ---------- */
 .hy-gallery { margin: 0 0 6px; }
+#funeral { scroll-margin-top: calc(var(--header-h) + 12px); }
+#hyoanjung { scroll-margin-top: calc(var(--header-h) + 12px); }
 .hy-gallery-label {
   display: flex; align-items: center; gap: 12px; margin: 0 0 18px;
   font-family: var(--serif); font-size: clamp(24px, 2.6vw, 32px); font-weight: 700; line-height: 1.3; color: var(--ink);
