@@ -376,18 +376,19 @@ section[id], footer[id], .reserve-box[id], .reserve-wrap[id], #yujok { scroll-ma
 .hero-reserve:hover { background: rgba(227, 201, 143, .34); border-color: #F0D8A2; transform: translateY(-2px); }
 .hero-reserve:hover .hero-reserve-go { transform: translateX(3px); }
 .hero-reserve:focus-visible { outline: 3px solid var(--gold-300); outline-offset: 3px; }
-/* 첫 화면 기존 유족 우대 혜택 바로가기 (골드 알약 링크 → #yujok) */
+/* 첫 화면 안치(기존) 가족 우대 혜택 바로가기 (골드 알약 링크 → #yujok · 2026-12-25 크게 강조) */
 .hero-yujok {
   display: inline-block; max-width: 100%; margin-top: 10px;
-  padding: 9px 22px;
-  background: var(--gold-300); color: #1C2A22;
-  border: 1.5px solid #F0D8A2; border-radius: 999px;
-  font-size: 16.5px; font-weight: 800; line-height: 1.4; letter-spacing: .01em;
+  padding: 12px 24px;
+  background: linear-gradient(180deg, #EBCE83 0%, #D9B462 100%);
+  color: #152920;
+  border: 1.5px solid #9A7538; border-radius: 999px;
+  font-size: 17.5px; font-weight: 800; line-height: 1.4; letter-spacing: .01em;
   white-space: nowrap;
-  box-shadow: 0 8px 22px rgba(0, 0, 0, .22);
-  transition: background .15s ease, transform .15s ease;
+  box-shadow: 0 10px 24px rgba(22, 38, 31, .22), 0 0 0 3px rgba(217, 180, 98, .26);
+  transition: background .15s ease, transform .15s ease, box-shadow .15s ease;
 }
-.hero-yujok:hover { background: #F0D8A2; transform: translateY(-2px); }
+.hero-yujok:hover { background: linear-gradient(180deg, #F4DB98 0%, #E4C170 100%); transform: translateY(-2px); }
 .hero-yujok:focus-visible { outline: 3px solid var(--gold-600); outline-offset: 3px; }
 /* 스택형(≤959px): 제목 바로 아래에 골드 알약 링크를 두어 첫 화면에서 바로 보이게 함 */
 .hero-split .hero-yujok { margin-top: 12px; }
@@ -790,6 +791,30 @@ section[id], footer[id], .reserve-box[id], .reserve-wrap[id], #yujok { scroll-ma
 .svc-actions { display: flex; gap: 10px; margin-top: 22px; flex-wrap: wrap; }
 .svc-actions .btn { flex: 1; min-width: 140px; }
 
+/* ---------- 수목장 안치 방법 (2026-12-25 · 안장 방법 도해 상단부) ---------- */
+.sumok-method-box {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 460px); gap: 36px; align-items: center;
+  margin-top: 26px; padding: 30px 34px;
+  background: linear-gradient(135deg, #FFFDF6 0%, var(--forest-50) 100%);
+  border: 1.5px solid var(--gold-300); border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+.sumok-method-copy { min-width: 0; }
+.sumok-method-tag {
+  display: inline-block; font-size: 13.5px; font-weight: 800; letter-spacing: .08em;
+  color: var(--forest-700); background: var(--forest-100); border: 1px solid #C2D2C8;
+  border-radius: 999px; padding: 4px 12px;
+}
+.sumok-method-copy h3 { font-family: var(--serif); font-size: clamp(26px, 2.6vw, 34px); font-weight: 700; line-height: 1.3; margin-top: 10px; color: var(--ink); }
+.sumok-method-copy p { margin-top: 12px; font-size: 18.5px; line-height: 1.8; color: var(--ink-2); word-break: keep-all; }
+.sumok-method-copy p strong { color: var(--forest-700); font-weight: 800; }
+.sumok-method-fig { margin: 0; min-width: 0; }
+.sumok-method-fig img {
+  display: block; width: 100%; height: auto;
+  border: 1.5px solid var(--gold); border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+}
+
 /* ---------- FAQ ---------- */
 .faq-tools { display: flex; flex-direction: column; gap: 14px; }
 .faq-search {
@@ -968,6 +993,11 @@ section[id], footer[id], .reserve-box[id], .reserve-wrap[id], #yujok { scroll-ma
   line-height: 1.35; letter-spacing: -.01em; color: #fff; word-break: keep-all;
 }
 .yj-desc { margin-top: 10px; font-size: 18.5px; line-height: 1.68; font-weight: 500; color: rgba(255, 255, 255, .95); word-break: keep-all; }
+.yj-emph {
+  display: block; margin-top: 8px;
+  font-size: 25px; font-weight: 800; line-height: 1.35; letter-spacing: -.005em;
+  color: #F6DFA0; text-shadow: 0 1px 2px rgba(0, 0, 0, .28); word-break: keep-all;
+}
 .yj-items { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; padding: 0; }
 .yj-items li {
   display: inline-flex; align-items: center; gap: 6px;
@@ -1328,10 +1358,11 @@ section[id], footer[id], .reserve-box[id], .reserve-wrap[id], #yujok { scroll-ma
   .yj-badge { font-size: 14.5px; padding: 4px 13px; }
   .yj-title { font-size: 23px; margin-top: 10px; }
   .yj-desc { font-size: 16px; line-height: 1.65; margin-top: 8px; }
+  .yj-emph { font-size: 20.5px; margin-top: 6px; line-height: 1.35; }
   .yj-items { gap: 6px; margin-top: 10px; }
   .yj-items li { font-size: 14.5px; padding: 5px 12px; }
   .yj-call { width: 100%; font-size: 25px; padding: 14px 12px; }
-  .hero-yujok { font-size: 15.5px; padding: 9px 18px; margin-top: 10px; }
+  .hero-yujok { font-size: 16px; padding: 12px 20px; margin-top: 10px; }
   .rs-head { margin-bottom: 14px; }
   .rs-head h3 { font-size: 28px; }
   .rs-head p { font-size: 15.5px; }
@@ -1384,6 +1415,33 @@ section[id], footer[id], .reserve-box[id], .reserve-wrap[id], #yujok { scroll-ma
 .sub-head h3 small { font-family: var(--sans); font-size: 16px; font-weight: 600; color: var(--muted); margin-left: 8px; }
 .sub-head p { margin-top: 8px; font-size: 17.5px; line-height: 1.75; color: var(--ink-2); max-width: 860px; }
 .sub-block .process-head { margin-top: 54px; }
+
+/* ---------- 수목장 안치 방법 박스: 좁은 화면에서 세로 배치 ---------- */
+@media (max-width: 900px) {
+  .sumok-method-box { grid-template-columns: 1fr; gap: 20px; padding: 24px 22px; }
+  .sumok-method-fig { max-width: 520px; margin: 0 auto; width: 100%; }
+}
+
+/* ---------- 장례 현장 의전 4컷 갤러리 (2026-12-25 · 2×2 · 크게 강조) ---------- */
+.hy-gallery { margin: 0 0 6px; }
+.hy-gallery-label {
+  display: flex; align-items: center; gap: 12px; margin: 0 0 18px;
+  font-family: var(--serif); font-size: clamp(24px, 2.6vw, 32px); font-weight: 700; line-height: 1.3; color: var(--ink);
+}
+.hy-gallery-label::before { content: ''; width: 28px; height: 2px; background: var(--gold); flex: 0 0 auto; }
+.hy-gallery-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.hy-gal-card {
+  margin: 0; min-width: 0; overflow: hidden; background: var(--paper);
+  border: 1.5px solid var(--gold-300); border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+}
+.hy-gal-card img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.hy-gal-card figcaption {
+  padding: 16px 10px 18px; text-align: center;
+  font-family: var(--serif); font-size: 21px; font-weight: 700; line-height: 1.3; letter-spacing: -.01em; color: var(--forest-800);
+  background: var(--forest-50); border-top: 1.5px solid var(--gold-300);
+  word-break: keep-all;
+}
 
 /* ---------- 효앤정 보조 박스 (하단 · 별도 문의 시) ---------- */
 .section-quiet { background: var(--ivory); }
@@ -1826,6 +1884,14 @@ section[id], footer[id], .reserve-box[id], .reserve-wrap[id], #yujok { scroll-ma
 
 @media (max-width: 720px) {
   .sub-block { margin-top: 34px; padding-top: 32px; }
+  .hy-gallery-label { font-size: 23px; gap: 10px; margin-bottom: 12px; }
+  .hy-gallery-label::before { width: 22px; }
+  .hy-gallery-grid { gap: 10px; }
+  .hy-gal-card { border-radius: 10px; }
+  .hy-gal-card figcaption { font-size: 15.5px; padding: 10px 4px 11px; border-top-width: 1px; }
+  .sumok-method-box { grid-template-columns: 1fr; gap: 18px; padding: 22px 18px; margin-top: 18px; }
+  .sumok-method-copy h3 { font-size: 25px; }
+  .sumok-method-copy p { font-size: 16.5px; line-height: 1.7; margin-top: 10px; }
   .sub-head h3 { font-size: 24px; }
   .sub-head h3 small { display: block; margin: 4px 0 0; font-size: 14.5px; }
   .sub-head p { font-size: 16px; }
