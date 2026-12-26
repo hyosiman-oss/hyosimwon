@@ -80,6 +80,7 @@ h1, h2, h3, h4, p, figure, dl, dd { margin: 0; }
 
 .wrap { width: min(1180px, 100%); margin: 0 auto; padding: 0 28px; }
 section[id], footer[id], .reserve-box[id], .reserve-wrap[id], #yujok { scroll-margin-top: calc(var(--header-h) + 10px); }
+#consult-form { scroll-margin-top: calc(var(--header-h) + 16px); }
 
 /* ---------- Buttons ---------- */
 .btn {
@@ -656,6 +657,7 @@ section[id], footer[id], .reserve-box[id], .reserve-wrap[id], #yujok { scroll-ma
 }
 .filter-group { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .filter-label { flex: 0 0 44px; font-size: 15px; font-weight: 800; color: var(--forest-700); letter-spacing: .04em; }
+.filter-note { margin: 10px 2px 0; font-size: 14.5px; line-height: 1.6; font-weight: 600; color: var(--muted); word-break: keep-all; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip {
   border: 1.5px solid var(--line-strong); background: var(--paper); color: var(--ink-2);
@@ -1106,14 +1108,44 @@ section[id], footer[id], .reserve-box[id], .reserve-wrap[id], #yujok { scroll-ma
   width: 100%; min-width: 0; max-width: 100%;
 }
 .field input:focus, .field select:focus { outline: 3px solid rgba(184, 144, 77, .35); border-color: var(--forest-700); }
+.field textarea {
+  border: 1.5px solid var(--line-strong); border-radius: 10px; padding: 13px 14px; font-size: 17.5px; font-weight: 600; background: #fff; font-family: inherit;
+  width: 100%; min-width: 0; max-width: 100%; min-height: 96px; line-height: 1.55; resize: vertical;
+}
+.field textarea:focus { outline: 3px solid rgba(184, 144, 77, .35); border-color: var(--forest-700); }
+.field .opt { font-size: 14px; font-weight: 600; color: var(--muted); }
+.field.is-invalid input, .field.is-invalid select, .field.is-invalid textarea { border-color: var(--danger); box-shadow: 0 0 0 3px rgba(163, 58, 42, .12); }
+/* 개인정보 수집·이용 동의 (필수) */
+.field-consent { margin-top: 16px; padding: 13px 15px; border: 1.5px solid var(--line-strong); border-radius: 12px; background: #fff; gap: 4px; }
+.field-consent.is-invalid { border-color: var(--danger); box-shadow: 0 0 0 3px rgba(163, 58, 42, .12); }
+.consent-label { display: flex; align-items: flex-start; gap: 9px; font-size: 15.5px; font-weight: 800; line-height: 1.5; color: var(--forest-700); cursor: pointer; }
+.consent-label input { flex: 0 0 auto; width: 21px; height: 21px; min-width: 0; margin: 1px 0 0; padding: 0; accent-color: var(--forest-700); cursor: pointer; }
+.consent-desc { margin: 0; font-size: 13.5px; line-height: 1.55; font-weight: 600; color: var(--muted); }
 .consult-form .btn { margin-top: 6px; font-size: 19px; }
 .form-demo { margin-top: 12px; font-size: 14px; line-height: 1.6; color: var(--muted); }
 .form-demo a { font-weight: 800; color: var(--forest-700); text-decoration: underline; text-underline-offset: 2px; }
+.form-demo b { font-weight: 800; color: var(--forest-700); }
+.form-err {
+  margin-top: 14px; padding: 12px 15px; border-radius: var(--radius-sm);
+  background: #FBEEEB; border: 1.5px solid #E2B5AB; color: var(--danger); font-size: 15.5px; line-height: 1.6; font-weight: 700;
+}
+.form-err[hidden] { display: none; }
 .form-result {
   margin-top: 14px; padding: 14px 16px; border-radius: var(--radius-sm);
   background: var(--gold-100); border: 1.5px solid var(--gold-300); font-size: 16px; line-height: 1.65; font-weight: 600; color: var(--forest-900);
 }
 .form-result[hidden] { display: none; }
+.form-result .fr-title { margin: 0 0 9px; font-size: 16.5px; font-weight: 800; color: var(--forest-800); }
+.form-result .fr-title b { color: var(--forest-700); }
+.form-result .fr-sms {
+  margin: 0; padding: 12px 14px; border-radius: var(--radius-sm); background: #fff; border: 1px solid var(--gold-300);
+  font-family: inherit; font-size: 15.5px; line-height: 1.65; font-weight: 600; color: var(--forest-900);
+  white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere;
+}
+.form-result .fr-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.form-result .fr-actions .btn { margin-top: 0; padding: 12px 18px; font-size: 16px; }
+.form-result .fr-note { margin: 10px 0 0; font-size: 13.5px; line-height: 1.55; font-weight: 600; color: var(--muted); }
+.form-result .fr-note.is-ok { color: var(--forest-700); font-weight: 800; }
 
 /* ---------- Footer ---------- */
 .site-footer { background: var(--forest-800); color: rgba(255, 255, 255, .88); padding: 58px 0 110px; }

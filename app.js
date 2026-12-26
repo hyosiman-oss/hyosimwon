@@ -16,8 +16,8 @@
    ===================================================================== */
 const NOTICE_TEXT_URL = 'notice.txt';                       // 공지 문구 파일 (사이트 최상위)
 const NOTICE_MESSAGES = [
-  // ▼ 기본 문구(notice.txt 를 못 읽을 때만 표시) — 성탄~새해 포괄 인사 1개
-  '따뜻한 성탄과 평안한 연말연시 되세요. 고인을 향한 마음, 효심원이 함께합니다.',
+  // ▼ 기본 문구(notice.txt 를 못 읽을 때만 표시) — 연말연시·새해 인사 1개
+  '평안한 연말연시 되시고 새해 복 많이 받으세요. 고인을 향한 마음, 효심원이 함께합니다.',
   // ▼ 시기별 예시 — notice.txt 가 없을 때의 기본값으로 쓰기
   // '성탄절·연휴 기간에도 24시간 정상 운영·상담합니다. (1800-5284)',
   // '설날 참배는 연휴 전 미리 다녀오시면 혼잡을 피하실 수 있습니다.',
@@ -79,8 +79,8 @@ const PARKS = [
     hours: '09:00 ~ 17:00', cap: '최대 25,000기',
     fee: '1기당 1년 3만원 (5년 선납)', home: 'sineopark.co.kr',
     pmin: 100, pmax: 2200, img: 'assets/parks/05_sineo.jpg',
-    blurb: '김해 상동면의 대형 추모관. 개방형·옥밀폐형 봉안단과 유품·사진 보관이 가능해 실내 안치를 원하는 가족에게 적합합니다.',
-    feats: ['개방형 · 옥밀폐형 봉안단', '유품·사진 보관 가능', '5년 선납 시 관리 편의']
+    blurb: '김해 상동면의 대형 추모관. 개방형·밀폐형 봉안단과 유품·사진 보관이 가능해 실내 안치를 원하는 가족에게 적합합니다.',
+    feats: ['개방형 · 밀폐형 봉안단', '유품·사진 보관 가능', '5년 선납 시 관리 편의']
   },
   {
     num: 6, id: 'daebeomnyunsa', name: '대법륜사 봉안당', alias: '', zone: '김해', regionLabel: '김해', rep: false,
@@ -633,8 +633,8 @@ const FAQS = [
     if (!btn) return;
     var id = btn.getAttribute('data-consult');
     parkSel.value = id;
-    var consult = document.getElementById('consult');
-    if (consult) consult.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    var consultTarget = document.getElementById('consult-form') || document.getElementById('consult');
+    if (consultTarget) consultTarget.scrollIntoView({ behavior: 'smooth', block: 'start' });
     setTimeout(function () {
       var name = document.getElementById('c-name');
       if (name) name.focus({ preventScroll: true });
@@ -756,23 +756,138 @@ const FAQS = [
   }
   $all('.video-card').forEach(setupVideo);
 
-  /* ---------- 상담 신청 폼 (시안용) ---------- */
+  /* ---------- 상담 신청 폼 — 문자(SMS) 접수 연동 ---------- */
   var form = document.getElementById('consult-form');
   var result = document.getElementById('c-result');
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var name = document.getElementById('c-name').value.trim();
-    var phone = document.getElementById('c-phone').value.trim();
-    var parkOpt = parkSel.options[parkSel.selectedIndex];
-    var parkText = parkOpt ? parkOpt.textContent : '';
-    var type = document.getElementById('c-type').value;
-    result.hidden = false;
-    if (!name || !phone) {
-      result.textContent = '성함과 연락처를 남겨 주시면 상담 일정을 잡아드립니다. 급하시면 010-3598-3811로 바로 전화 주세요.';
-      return;
+  var formErr = document.getElementById('c-err');
+  var CONSULT_SMS_NUMBER = '01035983811';
+  var CONSULT_TEL_LABEL = '010-3598-3811';
+
+  function setInvalid(id, bad) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.setAttribute('aria-invalid', bad ? 'true' : 'false');
+    var field = el.closest('.field');
+    if (field) field.classList.toggle('is-invalid', !!bad);
+  }
+  function showFormError(msg, focusId) {
+    result.hidden = true;
+    result.innerHTML = '';
+    formErr.textContent = msg;
+    formErr.hidden = false;
+    if (focusId) {
+      var el = document.getElementById(focusId);
+      if (el) el.focus();
     }
-    result.textContent = name + '님, [' + parkText + '] · ' + type + ' 상담 신청 내용이 이 화면에 남았습니다. 이 시안은 실제 접수 화면이 아니어서 담당자에게 자동 전달되지 않습니다. 바로 상담은 010-3598-3811로 전화 주세요.';
-  });
+  }
+  /* 휴대폰(Android/iOS)은 문자 앱 열기 시도, PC는 결과 박스에 내용·복사 버튼만 표시 */
+  function isMobileUA() {
+    var ua = navigator.userAgent || '';
+    return /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
+  }
+  /* iOS 는 sms:010...&body= , 그 외는 sms:010...?body= */
+  function smsHrefFor(body) {
+    var ua = navigator.userAgent || '';
+    var isIOS = /iPhone|iPad|iPod/i.test(ua);
+    return 'sms:' + CONSULT_SMS_NUMBER + (isIOS ? '&body=' : '?body=') + encodeURIComponent(body);
+  }
+  function buildSmsBody(info) {
+    var lines = ['[효심원 상담 신청]'];
+    lines.push('성함: ' + info.name);
+    lines.push('연락처: ' + info.phone);
+    lines.push('관심 추모공원: ' + (info.park || '선택 안 함'));
+    lines.push('문의 유형: ' + info.type);
+    if (info.msg) lines.push('남길 말씀: ' + info.msg);
+    return lines.join('\n');
+  }
+  function copyText(text, onDone) {
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+      document.body.removeChild(ta);
+      onDone(ok);
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () { onDone(true); }, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = document.getElementById('c-name').value.trim();
+      var phone = document.getElementById('c-phone').value.trim();
+      var type = document.getElementById('c-type').value.trim();
+      var msgEl = document.getElementById('c-msg');
+      var consentEl = document.getElementById('c-consent');
+      var parkOpt = parkSel.options[parkSel.selectedIndex];
+      var park = parkSel.value && parkOpt ? parkOpt.textContent.trim() : '';
+      var msg = msgEl ? msgEl.value.trim() : '';
+      var agreed = !!(consentEl && consentEl.checked);
+
+      setInvalid('c-name', false); setInvalid('c-phone', false);
+      setInvalid('c-type', false); setInvalid('c-consent', false);
+
+      if (!name) { setInvalid('c-name', true); showFormError('성함을 입력해 주세요.', 'c-name'); return; }
+      if (!phone) { setInvalid('c-phone', true); showFormError('연락처를 입력해 주세요.', 'c-phone'); return; }
+      if (phone.replace(/[^0-9]/g, '').length < 9) { setInvalid('c-phone', true); showFormError('연락처를 정확히 입력해 주세요. (예: 010-0000-0000)', 'c-phone'); return; }
+      if (!type) { setInvalid('c-type', true); showFormError('문의 유형을 선택해 주세요.', 'c-type'); return; }
+      if (!agreed) { setInvalid('c-consent', true); showFormError('상담 안내를 위한 개인정보(성함·연락처) 수집·이용에 동의해 주세요.', 'c-consent'); return; }
+
+      var body = buildSmsBody({ name: name, phone: phone, park: park, type: type, msg: msg });
+      var smsHref = smsHrefFor(body);
+
+      formErr.hidden = true;
+      formErr.textContent = '';
+      result.hidden = false;
+      result.innerHTML = ''
+        + '<p class="fr-title">아래 내용으로 <b>' + CONSULT_TEL_LABEL + '</b>(운영 총괄 안경춘)에 문자를 보내 주세요.</p>'
+        + '<pre class="fr-sms" id="c-sms-text"></pre>'
+        + '<div class="fr-actions">'
+        + '<a class="btn btn-forest" id="c-sms-open" href="' + esc(smsHref) + '">문자 앱으로 바로 보내기</a>'
+        + '<button class="btn btn-line" type="button" id="c-sms-copy">문구 복사하기</button>'
+        + '<a class="btn btn-line" href="tel:' + CONSULT_SMS_NUMBER + '">' + CONSULT_TEL_LABEL + ' 전화 걸기</a>'
+        + '</div>'
+        + '<p class="fr-note" id="c-sms-note">문자 앱에서 전송을 눌러야 접수됩니다. PC에서는 ‘문구 복사하기’ 후 ' + CONSULT_TEL_LABEL + '로 문자를 보내 주세요.</p>';
+      result.querySelector('#c-sms-text').textContent = body;
+
+      var copyBtn = document.getElementById('c-sms-copy');
+      var noteEl = document.getElementById('c-sms-note');
+      if (copyBtn && noteEl) {
+        copyBtn.addEventListener('click', function () {
+          copyText(body, function (ok) {
+            noteEl.textContent = ok
+              ? '문자 내용을 복사했습니다. ' + CONSULT_TEL_LABEL + '로 붙여넣어 보내 주세요.'
+              : '복사가 되지 않으면 위 문자 내용을 길게 눌러 직접 복사해 주세요.';
+            noteEl.classList.toggle('is-ok', !!ok);
+          });
+        });
+      }
+
+      /* 모바일(Android/iOS)에서는 제출 직후 문자 앱 열기 시도. PC에서는 자동 이동하지 않습니다. */
+      if (isMobileUA()) {
+        try { window.location.href = smsHref; } catch (err) {}
+      }
+    });
+
+    ['c-name', 'c-phone', 'c-type', 'c-consent'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      var evt = (el.tagName === 'SELECT' || el.type === 'checkbox') ? 'change' : 'input';
+      el.addEventListener(evt, function () {
+        setInvalid(id, false);
+        if (formErr && !formErr.hidden) formErr.hidden = true;
+      });
+    });
+  }
 
   /* ---------- 맨 위로 ---------- */
   var toTop = document.getElementById('to-top');
